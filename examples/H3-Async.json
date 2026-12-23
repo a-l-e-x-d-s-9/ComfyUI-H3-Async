@@ -1,0 +1,783 @@
+{
+  "id": "59dcb2ae-f792-4a26-ad06-e7dc551f6427",
+  "revision": 0,
+  "last_node_id": 200,
+  "last_link_id": 16,
+  "nodes": [
+    {
+      "id": 115,
+      "type": "ResolutionSelector",
+      "pos": [
+        0,
+        490
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        "2:3 (Portrait Photo)",
+        0.7,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "2:3 (Portrait Photo)",
+        "megapixels": 0.7,
+        "multiple": 32
+      }
+    },
+    {
+      "id": 121,
+      "type": "VAELoader",
+      "pos": [
+        0,
+        350
+      ],
+      "size": [
+        370,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 125,
+      "type": "KSamplerSelect",
+      "pos": [
+        900,
+        350
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 126,
+      "type": "BasicScheduler",
+      "pos": [
+        900,
+        500
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "simple",
+        5,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 5,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 127,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1250,
+        250
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 2
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 3
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 4
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 5
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "type": "BasicGuider",
+      "pos": [
+        900,
+        200
+      ],
+      "size": [
+        270,
+        46
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "type": "CLIPLoader",
+      "pos": [
+        0,
+        180
+      ],
+      "size": [
+        370,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 131,
+      "type": "RandomNoise",
+      "pos": [
+        900,
+        0
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        825,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 825,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 133,
+      "type": "MiniMaxH3ImageToVideo",
+      "pos": [
+        420,
+        300
+      ],
+      "size": [
+        400,
+        220
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ImageToVideo"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 11
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 12
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 9
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 10
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "widgets_values": [
+        "A tabby cat blinks and looks to the right. Soft purring.",
+        1344,
+        768,
+        175
+      ],
+      "widgets_values_named": {
+        "prompt": "A tabby cat blinks and looks to the right. Soft purring.",
+        "width": 1344,
+        "height": 768,
+        "length": 175
+      }
+    },
+    {
+      "id": 141,
+      "type": "H3AsyncVideo",
+      "pos": [
+        1620,
+        0
+      ],
+      "size": [
+        460,
+        950
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "H3AsyncVideo"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 14
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 15
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "Auto (secondary GPU)",
+        20,
+        "Retry on render GPU",
+        "Auto (stock H3)",
+        "Auto (stock H3)",
+        24,
+        "medium",
+        true,
+        5700,
+        true,
+        true,
+        true,
+        "On hover",
+        5
+      ],
+      "widgets_values_named": {
+        "decoder_gpu": "Auto (secondary GPU)",
+        "crf": 20,
+        "fallback": "Retry on render GPU",
+        "video_vae": "Auto (stock H3)",
+        "audio_vae": "Auto (stock H3)",
+        "fps": 24,
+        "preset": "medium",
+        "save_metadata": true,
+        "minimum_free_mib": 5700,
+        "preview": true,
+        "autoplay": true,
+        "loop": true,
+        "audio_mode": "On hover",
+        "history": 5
+      }
+    },
+    {
+      "id": 143,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        420,
+        0
+      ],
+      "size": [
+        277.2857421875,
+        82
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1,
+            7
+          ]
+        }
+      ],
+      "widgets_values": [
+        12,
+        3
+      ],
+      "widgets_values_named": {
+        "shift_video": 12,
+        "shift_audio": 3
+      }
+    },
+    {
+      "id": 158,
+      "type": "PrimitiveString",
+      "pos": [
+        1250,
+        510
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PrimitiveString"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "widgets_values": [
+        "video/H3"
+      ],
+      "widgets_values_named": {
+        "value": "video/H3"
+      },
+      "title": "Output filename prefix"
+    },
+    {
+      "id": 161,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        700
+      ],
+      "size": [
+        370,
+        350
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "chelsea.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 200,
+      "type": "UNETLoader",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        370,
+        82
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "widgets_values": [
+        "10Eros_Max_h3_TURBO-hybrid_beta5_int8.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "10Eros_Max_h3_TURBO-hybrid_beta5_int8.safetensors",
+        "weight_dtype": "default"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      143,
+      0,
+      126,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      131,
+      0,
+      127,
+      0,
+      "NOISE"
+    ],
+    [
+      3,
+      128,
+      0,
+      127,
+      1,
+      "GUIDER"
+    ],
+    [
+      4,
+      125,
+      0,
+      127,
+      2,
+      "SAMPLER"
+    ],
+    [
+      5,
+      126,
+      0,
+      127,
+      3,
+      "SIGMAS"
+    ],
+    [
+      6,
+      133,
+      1,
+      127,
+      4,
+      "LATENT"
+    ],
+    [
+      7,
+      143,
+      0,
+      128,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      133,
+      0,
+      128,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      9,
+      115,
+      0,
+      133,
+      2,
+      "INT"
+    ],
+    [
+      10,
+      115,
+      1,
+      133,
+      3,
+      "INT"
+    ],
+    [
+      11,
+      130,
+      0,
+      133,
+      0,
+      "CLIP"
+    ],
+    [
+      12,
+      121,
+      0,
+      133,
+      1,
+      "VAE"
+    ],
+    [
+      13,
+      161,
+      0,
+      133,
+      4,
+      "IMAGE"
+    ],
+    [
+      14,
+      127,
+      0,
+      141,
+      0,
+      "LATENT"
+    ],
+    [
+      15,
+      158,
+      0,
+      141,
+      1,
+      "STRING"
+    ],
+    [
+      16,
+      200,
+      0,
+      143,
+      0,
+      "MODEL"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.57,
+      "offset": [
+        130,
+        180
+      ]
+    }
+  },
+  "version": 0.4
+}
