@@ -1,5 +1,9 @@
 # ComfyUI-H3-Async
 
+**Manager package** `comfyui-h3-async` · [License (MIT)](LICENSE)
+
+Install FFmpeg and the H3 VAEs separately. For a Manager installation, only use the optional `--check` command below.
+
 Decode MiniMax H3 video and stereo audio on a second NVIDIA GPU while ComfyUI
 samples the next clip. The output node writes an H.264/AAC MP4 and updates
 its inline player when the file is ready. You can use handwritten prompts.
@@ -32,15 +36,15 @@ Use `--link` for a development checkout. If the repository already lives at
 one installation. Restart ComfyUI after installing or updating.
 
 ```sh
-/path/to/ComfyUI/venv/bin/python install.py /path/to/ComfyUI --check
-/path/to/ComfyUI/venv/bin/python install.py /path/to/ComfyUI
+/path/to/ComfyUI/venv/bin/python setup_h3.py /path/to/ComfyUI --check
+/path/to/ComfyUI/venv/bin/python setup_h3.py /path/to/ComfyUI
 ```
 
 On Windows, use the Python executable bundled with your ComfyUI installation.
 For the portable layout an example dependency check is
 
 ```powershell
-C:\ComfyUI_windows_portable\python_embeded\python.exe -s install.py C:\ComfyUI_windows_portable\ComfyUI --check
+C:\ComfyUI_windows_portable\python_embeded\python.exe -s setup_h3.py C:\ComfyUI_windows_portable\ComfyUI --check
 ```
 
 ## Use

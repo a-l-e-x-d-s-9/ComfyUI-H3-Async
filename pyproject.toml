@@ -1,0 +1,17 @@
+[project]
+name = "comfyui-h3-async"
+version = "1.0.0"
+description = "Decode MiniMax H3 video and stereo audio in the background on a second NVIDIA GPU and preview the MP4."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "alexds9" }]
+license = { file = "LICENSE" }
+dependencies = ["safetensors"]
+classifiers = ["Environment :: GPU :: NVIDIA CUDA"]
+
+[project.urls]
+Repository = "https://github.com/a-l-e-x-d-s-9/ComfyUI-H3-Async"
+
+[tool.comfy]
+PublisherId = "alexds9"
+DisplayName = "H3 Async Decode and Save"
